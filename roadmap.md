@@ -6,3 +6,4 @@
 - [x] Footer logo: "HOME DECOR" lettering recolored to white, subtle reveal animation on scroll
 - [x] Footer background color changed to #008ECD
 - [x] Header: removed the vibrant blue click/hover flash and the animated underline; tap highlight disabled
+- [x] Include all current changes in the GitHub-synced commit
