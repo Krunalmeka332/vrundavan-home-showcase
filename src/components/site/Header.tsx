@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Search, Heart, MessageSquare, Menu, X } from "lucide-react";
-import logo from "@/assets/vrundavan-logo-main.png.asset.json";
+// import logo from "@/assets/vrundavan-logo-main.png.asset.json";
+import logo from "../../assets/vrundavan-logo-footer.png";
 
 const NAV = [
   { label: "Home", href: "#home" },
@@ -17,7 +18,12 @@ export function Header() {
   const [active, setActive] = useState("#home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // Hysteresis: the header shrinks by 24px when "scrolled", which shifts the page.
+    // Using separate thresholds prevents it from toggling back and forth near the top.
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled((prev) => (prev ? y > 4 : y > 80));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -41,6 +47,13 @@ export function Header() {
     return () => observer.disconnect();
   }, []);
 
+  const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", "#home");
+  };
+
   return (
     <>
       <div className="bg-navy text-center">
@@ -51,7 +64,9 @@ export function Header() {
 
       <header
         className={`sticky top-0 z-50 border-b bg-background transition-all duration-300 ${
-          scrolled ? "border-border shadow-[0_6px_24px_-18px_rgba(8,43,76,0.5)]" : "border-transparent"
+          scrolled
+            ? "border-border shadow-[0_6px_24px_-18px_rgba(8,43,76,0.5)]"
+            : "border-transparent"
         }`}
       >
         <div
@@ -59,11 +74,16 @@ export function Header() {
             scrolled ? "h-[68px]" : "h-[92px]"
           }`}
         >
-          <a href="#home" className="flex items-center" aria-label="Vrundavan Home Decor — home">
+          <a
+            href="#home"
+            onClick={scrollToTop}
+            className="flex items-center"
+            aria-label="Vrundavan Home Decor — home"
+          >
             <img
-              src={logo.url}
+              src={logo}
               alt="Vrundavan Home Decor"
-              className={`w-auto transition-all duration-300 ${scrolled ? "h-10" : "h-14"}`}
+              className="h-14 w-auto"
               width={200}
               height={128}
             />
@@ -74,6 +94,7 @@ export function Header() {
               <a
                 key={item.href}
                 href={item.href}
+                onClick={item.href === "#home" ? scrollToTop : undefined}
                 className="relative py-1 text-[12.5px] font-medium tracking-[0.06em] text-foreground/80 transition-colors hover:text-primary"
               >
                 {item.label}
@@ -104,7 +125,11 @@ export function Header() {
               aria-label={open ? "Close menu" : "Open menu"}
               className="p-2.5 text-foreground/80 transition-colors hover:text-primary lg:hidden"
             >
-              {open ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
+              {open ? (
+                <X className="h-5 w-5" strokeWidth={1.5} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.5} />
+              )}
             </button>
           </div>
         </div>
@@ -116,7 +141,7 @@ export function Header() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={item.href === "#home" ? scrollToTop : () => setOpen(false)}
                   className="border-b border-border/60 py-3.5 text-[13px] font-medium tracking-[0.06em] text-foreground/85 last:border-0"
                 >
                   {item.label}

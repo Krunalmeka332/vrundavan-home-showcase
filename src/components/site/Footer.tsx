@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Instagram, Facebook } from "lucide-react";
-import logoFooter from "@/assets/vrundavan-logo-footer-white.png.asset.json";
+// import logoFooter from "@/assets/vrundavan-logo-footer-white.png.asset.json";
+import logoFooter from "../../assets/vrundavan-logo-footer.png";
 
 const COLUMNS = [
   {
@@ -9,10 +10,20 @@ const COLUMNS = [
   },
   {
     title: "Décor",
-    links: ["Flower Pots", "Artificial Flowers", "Wallpapers", "Doormats", "Carpets", "Bath Accessories"],
+    links: [
+      "Flower Pots",
+      "Artificial Flowers",
+      "Wallpapers",
+      "Doormats",
+      "Carpets",
+      "Bath Accessories",
+    ],
   },
   { title: "Company", links: ["About Us", "Why Choose Us", "Collections", "Contact Us"] },
-  { title: "Help", links: ["FAQs", "Shipping Information", "Returns", "Privacy Policy", "Terms & Conditions"] },
+  {
+    title: "Help",
+    links: ["FAQs", "Shipping Information", "Returns", "Privacy Policy", "Terms & Conditions"],
+  },
 ];
 
 const SOCIAL = [
@@ -59,7 +70,7 @@ export function Footer() {
           <div>
             <img
               ref={logoRef}
-              src={logoFooter.url}
+              src={logoFooter}
               alt="Vrundavan Home Decor"
               width={1000}
               height={652}
