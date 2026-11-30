@@ -9,14 +9,14 @@ import bath from "@/assets/coll-soft.jpg";
 import wallpaper from "@/assets/cat-wallpaper.jpg";
 
 const ITEMS = [
-  { image: bedroom, label: "Bedroom Edit" },
-  { image: pillows, label: "Everyday Comfort" },
-  { image: bath, label: "Soft Textures" },
-  { image: fabric, label: "Natural Textures" },
-  { image: corner, label: "Quiet Corners" },
-  { image: decor, label: "Natural Details" },
-  { image: carpet, label: "Warm Floors" },
-  { image: wallpaper, label: "Statement Walls" },
+  { image: bedroom, label: "Bedroom Edit", alt: "Layered bed linens and pillows in a softly styled bedroom" },
+  { image: pillows, label: "Everyday Comfort", alt: "Decorative pillow covers arranged on a home bed" },
+  { image: bath, label: "Soft Textures", alt: "Soft bath textiles and home accessories for an inviting bathroom" },
+  { image: fabric, label: "Natural Textures", alt: "Close-up of layered home fabrics and textile textures" },
+  { image: corner, label: "Quiet Corners", alt: "A calm home corner styled with furnishings and décor" },
+  { image: decor, label: "Natural Details", alt: "Decorative flower pot styled as an indoor home accent" },
+  { image: carpet, label: "Warm Floors", alt: "Patterned carpet adding texture to a home interior" },
+  { image: wallpaper, label: "Statement Walls", alt: "Decorative wallpaper pattern for a statement wall" },
 ];
 
 export function Gallery() {
@@ -31,15 +31,15 @@ export function Gallery() {
         />
 
         <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {ITEMS.map((item, i) => (
+          {ITEMS.map((item) => (
             <figure
-              key={i}
+              key={item.label}
               data-reveal
               className="reveal media-zoom group relative"
             >
               <img
                 src={item.image}
-                alt={item.label}
+                alt={item.alt}
                 loading="lazy"
                 className="aspect-square w-full object-cover"
               />
