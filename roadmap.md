@@ -7,3 +7,8 @@
 - [x] Footer background color changed to #008ECD
 - [x] Header: removed the vibrant blue click/hover flash and the animated underline; tap highlight disabled
 - [x] Include all current changes in the GitHub-synced commit
+- [ ] Add a router-derived sitemap and expand robots.txt for search and AI crawlers
+- [ ] Add llms.txt with verified brand, product, and local business details
+- [ ] Improve homepage metadata and add accurate local business and visible-product structured data
+- [ ] Prioritize the hero image and strengthen descriptive image alt text without changing the design
+- [ ] Verify public crawl files, metadata, structured data, and build; document product-page sitemap limits
