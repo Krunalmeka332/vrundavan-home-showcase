@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Search, Heart, MessageSquare, Menu, X } from "lucide-react";
 // import logo from "@/assets/vrundavan-logo-main.png.asset.json";
-import logo from "../../assets/vrundavan-logo-footer.png";
+import logo from "../../assets/vhd-logo.svg";
 
 const NAV = [
   { label: "Home", href: "#home" },

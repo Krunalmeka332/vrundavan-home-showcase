@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Instagram, Facebook } from "lucide-react";
 // import logoFooter from "@/assets/vrundavan-logo-footer-white.png.asset.json";
-import logoFooter from "../../assets/vrundavan-logo-footer.png";
+import logoFooter from "../../assets/vhd-footer-logo.svg";
 
 const COLUMNS = [
   {
