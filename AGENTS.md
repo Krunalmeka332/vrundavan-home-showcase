@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+Serve the XML sitemap from a TanStack route that derives URLs from each route's required `staticData.sitemap` flag, so new public pages are discoverable without a duplicated URL list.

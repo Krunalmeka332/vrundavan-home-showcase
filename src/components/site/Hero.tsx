@@ -9,6 +9,9 @@ export function Hero() {
         alt="Elegant Indian living room styled with an artificial deity murti and premium home décor"
         width={1920}
         height={1088}
+        loading="eager"
+        decoding="async"
+        fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover animate-[scale-in_1400ms_cubic-bezier(0.22,1,0.36,1)_both]"
        
       />

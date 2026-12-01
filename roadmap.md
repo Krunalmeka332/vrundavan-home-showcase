@@ -5,3 +5,7 @@
 - [x] Footer logo: same uploaded logo with the glow removed (normal logo, no effects)
 - [x] Footer logo: "HOME DECOR" lettering recolored to white, subtle reveal animation on scroll
 - [x] Footer background color changed to #008ECD
+- [ ] Add a router-derived sitemap that includes only public pages
+- [ ] Allow search and AI crawlers; publish llms.txt with verified business and product details
+- [ ] Add homepage metadata, canonical URL, social tags, and relevant structured data
+- [ ] Verify sitemap, metadata, accessibility, mobile layout, and build; then commit changes

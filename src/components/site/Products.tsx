@@ -9,7 +9,7 @@ import decor from "@/assets/cat-decor.jpg";
 import murti from "@/assets/prod-murti.jpg";
 import carpet from "@/assets/cat-carpet.jpg";
 
-const PRODUCTS = [
+export const PRODUCTS = [
   {
     image: bedsheets,
     category: "Bed Sheets",
