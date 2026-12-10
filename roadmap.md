@@ -9,3 +9,8 @@
 - [x] Allow search and AI crawlers; publish llms.txt with verified business and product details
 - [x] Add homepage metadata, canonical URL, social tags, and relevant structured data
 - [ ] Verify sitemap, metadata, accessibility, mobile layout, and build; then commit changes
+- [x] Review and incorporate the newly uploaded prompt file
+- [x] Replace search-facing Lovable URLs with the confirmed vrundavanhomedecor.in domain
+- [x] Keep the existing .com email unchanged until its mailbox is confirmed
+- [ ] Resubmit https://vrundavanhomedecor.in/sitemap.xml in Google Search Console (requires account access)
+- [ ] Confirm hello@vrundavanhomedecor.com is the correct mailbox before any email change

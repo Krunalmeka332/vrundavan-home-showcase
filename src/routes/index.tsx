@@ -17,7 +17,7 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { PRODUCTS } from "@/components/site/Products";
 import heroImage from "@/assets/hero-murti.jpg";
 
-const SITE_URL = "https://vrundavan-home-showcase.lovable.app";
+const SITE_URL = "https://vrundavanhomedecor.in";
 const TITLE = "Vrundavan Home Decor Ahmedabad | Home Furnishings & Décor";
 const DESCRIPTION =
   "Explore Vrundavan Home Decor in Navrangpura, Ahmedabad, for home furnishings and décor including curtains, bedsheets, sofa covers, carpets, wallpapers, bed covers, comforters and more.";

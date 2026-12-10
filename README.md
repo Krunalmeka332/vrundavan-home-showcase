@@ -1354,7 +1354,7 @@ The final result should NOT look like a generic AI-generated website template.us
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://vrundavan-home-showcase.lovable.app
+**Live app**: https://vrundavanhomedecor.in
 
 ## Build with Lovable
 
