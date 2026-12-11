@@ -16,15 +16,12 @@ import { Footer } from "@/components/site/Footer";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { PRODUCTS } from "@/components/site/Products";
 import heroImage from "@/assets/hero-murti.jpg";
+import { CATEGORIES } from "@/lib/categories";
+import { BUSINESS_NAME, EMAIL, PHONES, SITE_URL, SOCIAL_LINKS, localBusinessNode } from "@/lib/site";
 
-const SITE_URL = "https://vrundavanhomedecor.in";
 const TITLE = "Vrundavan Home Decor Ahmedabad | Home Furnishings & Décor";
 const DESCRIPTION =
   "Explore Vrundavan Home Decor in Navrangpura, Ahmedabad, for home furnishings and décor including curtains, bedsheets, sofa covers, carpets, wallpapers, bed covers, comforters and more.";
-const SOCIAL_LINKS = [
-  "https://www.instagram.com/vrundavan_homedecor_cg/?utm_source=ig_web_button_share_sheet",
-  "https://www.facebook.com/VrundavanHomeDecor",
-];
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -33,7 +30,7 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "Vrundavan Home Decor",
+      name: BUSINESS_NAME,
       inLanguage: "en-IN",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
@@ -44,61 +41,47 @@ const structuredData = {
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/favicon.png`,
       sameAs: SOCIAL_LINKS,
-      contactPoint: {
+      contactPoint: PHONES.map((phone) => ({
         "@type": "ContactPoint",
-        telephone: "+91-95587-25537",
-        email: "hello@vrundavanhomedecor.com",
+        telephone: phone.e164,
+        email: EMAIL,
         contactType: "customer service",
         areaServed: "IN",
-      },
+      })),
     },
     {
-      "@type": ["LocalBusiness", "HomeGoodsStore"],
-      "@id": `${SITE_URL}/#localbusiness`,
-      name: "Vrundavan Home Decor",
-      url: `${SITE_URL}/`,
-      telephone: "+91-95587-25537",
-      email: "hello@vrundavanhomedecor.com",
-      parentOrganization: { "@id": `${SITE_URL}/#organization` },
-      sameAs: SOCIAL_LINKS,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Arodrape House, Commerce Six Rd, Swastik Society, Navrangpura",
-        addressLocality: "Ahmedabad",
-        addressRegion: "Gujarat",
-        postalCode: "380009",
-        addressCountry: "IN",
-      },
-      areaServed: { "@type": "City", name: "Ahmedabad" },
-      knowsAbout: [
-        "Best Home Decor",
-        "Home Furnishing",
-        "Curtains",
-        "Bedsheets",
-        "Sofa Covers",
-        "Carpets",
-        "Wallpapers",
-        "Luxury Home Decor",
-      ],
+      ...localBusinessNode(),
+      knowsAbout: ["Home Furnishing", "Luxury Home Decor", ...CATEGORIES.map((c) => c.name)],
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#categories`,
+      name: "Product categories",
+      itemListElement: CATEGORIES.map((category, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: category.name,
+        url: `${SITE_URL}/${category.slug}`,
+      })),
     },
     {
       "@type": "ItemList",
       "@id": `${SITE_URL}/#featured-products`,
       name: "Featured home furnishing and décor products",
       numberOfItems: PRODUCTS.length,
-      itemListElement: PRODUCTS.map((product, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "Product",
-          "@id": `${SITE_URL}/#product-${product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`,
+      // Plain list items, not schema.org Products: Google requires a price (offers) or
+      // reviews for Product markup, and the site lists neither.
+      itemListElement: PRODUCTS.map((product, index) => {
+        const category = CATEGORIES.find((c) => c.name.startsWith(product.category));
+        return {
+          "@type": "ListItem",
+          position: index + 1,
           name: product.name,
           description: product.text,
-          category: product.category,
           image: new URL(product.image, `${SITE_URL}/`).href,
-          brand: { "@type": "Brand", name: "Vrundavan Home Decor" },
-        },
-      })),
+          url: category ? `${SITE_URL}/${category.slug}` : `${SITE_URL}/#products`,
+        };
+      }),
     },
     {
       "@type": "BreadcrumbList",

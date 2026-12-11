@@ -1,38 +1,49 @@
 import { useState, type FormEvent } from "react";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { SectionHeading } from "./SectionHeading";
-
-const CATEGORIES = [
-  "Bed Sheets",
-  "Bed Covers",
-  "Pillow Covers",
-  "Mattresses",
-  "Comforter Sets",
-  "Towels",
-  "Carpets",
-  "Doormats",
-  "Wallpapers",
-  "Artificial Flowers & Plants",
-  "Artificial Murtis & Idols",
-  "Flower Pots",
-  "Bath Accessories",
-];
+import { CATEGORIES } from "@/lib/categories";
+import {
+  ADDRESS_LINES,
+  EMAIL,
+  MAP_EMBED_URL,
+  MAP_LINK_URL,
+  OPENING_HOURS,
+  PHONES,
+  formatTime,
+} from "@/lib/site";
 
 const inputCls =
   "w-full border-b border-border bg-transparent py-3 text-[14px] font-light text-navy outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary";
 
-export function Contact() {
+export function Contact({ defaultCategory = "" }: { defaultCategory?: string }) {
   const [sending, setSending] = useState(false);
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  // Submissions go to Netlify Forms, which emails them to the address set in the
+  // Netlify dashboard. The form is registered by the static blueprint in public/__forms.html.
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    data.set("form-name", "enquiry");
+    data.set("page", window.location.pathname);
     setSending(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+      });
+      if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
+      form.reset();
+      toast.success("Thank you — your enquiry has been sent. Our team will get in touch shortly.");
+    } catch {
+      toast.error(
+        `Sorry, your enquiry couldn't be sent. Please call or WhatsApp us on ${PHONES[0].display}.`,
+      );
+    } finally {
       setSending(false);
-      (e.target as HTMLFormElement).reset();
-      toast.success("Thank you — your enquiry has been noted. Our team will get in touch shortly.");
-    }, 600);
+    }
   };
 
   return (
@@ -46,17 +57,47 @@ export function Contact() {
 
         <div className="mt-14 grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
           <div data-reveal className="reveal space-y-8">
-            <Detail Icon={Phone} label="Phone / WhatsApp" value="+91 95587 25537" />
-            <Detail Icon={Mail} label="Email" value="hello@vrundavanhomedecor.com" />
-            <Detail
-              Icon={MapPin}
-              label="Showroom"
-              value={"Arodrape House, Commerce Six Rd, Swastik Society,\nNavrangpura, Ahmedabad, Gujarat 380009"}
-            />
+            <Detail Icon={Phone} label="Phone / WhatsApp">
+              {PHONES.map((p) => (
+                <a key={p.e164} href={`tel:${p.e164}`} className="block transition-colors hover:text-primary">
+                  {p.display}
+                </a>
+              ))}
+            </Detail>
+            <Detail Icon={Mail} label="Email">
+              <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-primary">
+                {EMAIL}
+              </a>
+            </Detail>
+            <Detail Icon={MapPin} label="Showroom">
+              {ADDRESS_LINES}
+              <a
+                href={MAP_LINK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-arrow mt-2 flex w-fit"
+              >
+                Get Directions <span data-arrow>→</span>
+              </a>
+            </Detail>
+            {OPENING_HOURS.length > 0 && (
+              <Detail Icon={Clock} label="Opening Hours">
+                <dl className="grid grid-cols-[auto_1fr] gap-x-6">
+                  {OPENING_HOURS.map((h) => (
+                    <div key={h.label} className="contents">
+                      <dt>{h.label}</dt>
+                      <dd>
+                        {h.opens && h.closes ? `${formatTime(h.opens)} – ${formatTime(h.closes)}` : "Closed"}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Detail>
+            )}
             <div className="media-zoom overflow-hidden border border-border">
               <iframe
                 title="Vrundavan Home Decor on Google Maps"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.5884090852624!2d72.55908797600836!3d23.03887991571814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e8545bbd1d50b%3A0x29075162fcf98291!2sVrundavan%20Home%20Decor!5e0!3m2!1sen!2sin!4v1788325970875!5m2!1sen!2sin"
+                src={MAP_EMBED_URL}
                 className="h-[260px] w-full"
                 style={{ border: 0 }}
                 allowFullScreen
@@ -66,7 +107,13 @@ export function Contact() {
             </div>
           </div>
 
-          <form data-reveal className="reveal" onSubmit={onSubmit}>
+          <form data-reveal className="reveal" name="enquiry" onSubmit={onSubmit}>
+            {/* Honeypot: hidden from people; bots that fill it are dropped by Netlify */}
+            <p className="hidden" aria-hidden="true">
+              <label>
+                Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
+              </label>
+            </p>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="name" className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
@@ -90,13 +137,13 @@ export function Contact() {
                 <label htmlFor="category" className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
                   Product / Category
                 </label>
-                <select id="category" name="category" defaultValue="" className={inputCls}>
+                <select id="category" name="category" defaultValue={defaultCategory} className={inputCls}>
                   <option value="" disabled>
                     Select a category
                   </option>
                   {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>
-                      {c}
+                    <option key={c.slug} value={c.name}>
+                      {c.name}
                     </option>
                   ))}
                 </select>
@@ -131,18 +178,18 @@ export function Contact() {
 function Detail({
   Icon,
   label,
-  value,
+  children,
 }: {
   Icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   label: string;
-  value: string;
+  children: React.ReactNode;
 }) {
   return (
     <div className="flex gap-4">
       <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand" strokeWidth={1.3} />
       <div>
         <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
-        <p className="mt-1.5 whitespace-pre-line text-[14px] font-light leading-[1.8] text-navy">{value}</p>
+        <div className="mt-1.5 whitespace-pre-line text-[14px] font-light leading-[1.8] text-navy">{children}</div>
       </div>
     </div>
   );

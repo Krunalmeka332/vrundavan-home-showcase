@@ -2,27 +2,28 @@ import { useEffect, useRef, useState } from "react";
 import { Instagram, Facebook } from "lucide-react";
 // import logoFooter from "@/assets/vrundavan-logo-footer-white.png.asset.json";
 import logoFooter from "../../assets/vhd-footer-logo.svg";
+import { CATEGORIES } from "@/lib/categories";
+
+const categoryLinks = (group: string[]) =>
+  CATEGORIES.filter((c) => group.includes(c.group)).map((c) => ({ label: c.name, href: `/${c.slug}` }));
 
 const COLUMNS = [
+  { title: "Bedroom & Bath", links: categoryLinks(["Bedroom & Bath"]) },
+  { title: "Living & Décor", links: categoryLinks(["Living & Walls", "Décor"]) },
   {
-    title: "Shop",
-    links: ["Bed Sheets", "Bed Covers", "Pillow Covers", "Mattresses", "Comforter Sets", "Towels"],
-  },
-  {
-    title: "Décor",
+    title: "Company",
     links: [
-      "Flower Pots",
-      "Artificial Flowers",
-      "Wallpapers",
-      "Doormats",
-      "Carpets",
-      "Bath Accessories",
+      { label: "About Us", href: "/#about" },
+      { label: "Why Choose Us", href: "/#why" },
+      { label: "Collections", href: "/#collections" },
+      { label: "Contact Us", href: "/#contact" },
     ],
   },
-  { title: "Company", links: ["About Us", "Why Choose Us", "Collections", "Contact Us"] },
   {
     title: "Help",
-    links: ["FAQs", "Shipping Information", "Returns", "Privacy Policy", "Terms & Conditions"],
+    links: ["FAQs", "Shipping Information", "Returns", "Privacy Policy", "Terms & Conditions"].map(
+      (label) => ({ label, href: "/#contact" }),
+    ),
   },
 ];
 
@@ -108,12 +109,12 @@ export function Footer() {
                 </h3>
                 <ul className="mt-5 space-y-2.5">
                   {col.links.map((l) => (
-                    <li key={l}>
+                    <li key={l.label}>
                       <a
-                        href="#products"
+                        href={l.href}
                         className="text-[13px] font-light text-white/60 transition-colors hover:text-white"
                       >
-                        {l}
+                        {l.label}
                       </a>
                     </li>
                   ))}

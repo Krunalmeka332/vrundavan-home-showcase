@@ -12,7 +12,9 @@ const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-export function Header() {
+/** `home` is false on sub-pages, where section links must point back to the home page. */
+export function Header({ home = true }: { home?: boolean }) {
+  const linkFor = (href: string) => (home ? href : `/${href}`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("#home");
@@ -30,6 +32,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (!home) return;
     const ids = NAV.map((n) => n.href.slice(1));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,7 +48,7 @@ export function Header() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [home]);
 
   const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -75,8 +78,8 @@ export function Header() {
           }`}
         >
           <a
-            href="#home"
-            onClick={scrollToTop}
+            href={home ? "#home" : "/"}
+            onClick={home ? scrollToTop : undefined}
             className="flex items-center"
             aria-label="Vrundavan Home Decor — home"
           >
@@ -93,14 +96,14 @@ export function Header() {
             {NAV.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
-                onClick={item.href === "#home" ? scrollToTop : undefined}
+                href={linkFor(item.href)}
+                onClick={home && item.href === "#home" ? scrollToTop : undefined}
                 className="relative py-1 text-[12.5px] font-medium tracking-[0.06em] text-foreground/80 transition-colors hover:text-primary"
               >
                 {item.label}
                 <span
                   className={`absolute -bottom-0.5 left-0 h-px bg-primary ${
-                    active === item.href ? "w-full" : "w-0"
+                    home && active === item.href ? "w-full" : "w-0"
                   }`}
                 />
               </a>
@@ -140,8 +143,8 @@ export function Header() {
               {NAV.map((item) => (
                 <a
                   key={item.href}
-                  href={item.href}
-                  onClick={item.href === "#home" ? scrollToTop : () => setOpen(false)}
+                  href={linkFor(item.href)}
+                  onClick={home && item.href === "#home" ? scrollToTop : () => setOpen(false)}
                   className="border-b border-border/60 py-3.5 text-[13px] font-medium tracking-[0.06em] text-foreground/85 last:border-0"
                 >
                   {item.label}

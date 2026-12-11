@@ -10,11 +10,88 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArtificialFlowersAndPlantsRouteImport } from './routes/artificial-flowers-and-plants'
+import { Route as ArtificialMurtisAndIdolsRouteImport } from './routes/artificial-murtis-and-idols'
+import { Route as BathAccessoriesRouteImport } from './routes/bath-accessories'
+import { Route as BedCoversRouteImport } from './routes/bed-covers'
+import { Route as BedSheetsRouteImport } from './routes/bed-sheets'
+import { Route as CarpetsRouteImport } from './routes/carpets'
+import { Route as ComforterSetsRouteImport } from './routes/comforter-sets'
+import { Route as CurtainsRouteImport } from './routes/curtains'
+import { Route as DoormatsRouteImport } from './routes/doormats'
+import { Route as FlowerPotsRouteImport } from './routes/flower-pots'
+import { Route as MattressesRouteImport } from './routes/mattresses'
+import { Route as PillowCoversRouteImport } from './routes/pillow-covers'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SofaCoversRouteImport } from './routes/sofa-covers'
+import { Route as TowelsRouteImport } from './routes/towels'
+import { Route as WallpapersRouteImport } from './routes/wallpapers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArtificialFlowersAndPlantsRoute =
+  ArtificialFlowersAndPlantsRouteImport.update({
+    id: '/artificial-flowers-and-plants',
+    path: '/artificial-flowers-and-plants',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ArtificialMurtisAndIdolsRoute =
+  ArtificialMurtisAndIdolsRouteImport.update({
+    id: '/artificial-murtis-and-idols',
+    path: '/artificial-murtis-and-idols',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BathAccessoriesRoute = BathAccessoriesRouteImport.update({
+  id: '/bath-accessories',
+  path: '/bath-accessories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BedCoversRoute = BedCoversRouteImport.update({
+  id: '/bed-covers',
+  path: '/bed-covers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BedSheetsRoute = BedSheetsRouteImport.update({
+  id: '/bed-sheets',
+  path: '/bed-sheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarpetsRoute = CarpetsRouteImport.update({
+  id: '/carpets',
+  path: '/carpets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComforterSetsRoute = ComforterSetsRouteImport.update({
+  id: '/comforter-sets',
+  path: '/comforter-sets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CurtainsRoute = CurtainsRouteImport.update({
+  id: '/curtains',
+  path: '/curtains',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoormatsRoute = DoormatsRouteImport.update({
+  id: '/doormats',
+  path: '/doormats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlowerPotsRoute = FlowerPotsRouteImport.update({
+  id: '/flower-pots',
+  path: '/flower-pots',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MattressesRoute = MattressesRouteImport.update({
+  id: '/mattresses',
+  path: '/mattresses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PillowCoversRoute = PillowCoversRouteImport.update({
+  id: '/pillow-covers',
+  path: '/pillow-covers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -22,31 +99,158 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SofaCoversRoute = SofaCoversRouteImport.update({
+  id: '/sofa-covers',
+  path: '/sofa-covers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TowelsRoute = TowelsRouteImport.update({
+  id: '/towels',
+  path: '/towels',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallpapersRoute = WallpapersRouteImport.update({
+  id: '/wallpapers',
+  path: '/wallpapers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/artificial-flowers-and-plants': typeof ArtificialFlowersAndPlantsRoute
+  '/artificial-murtis-and-idols': typeof ArtificialMurtisAndIdolsRoute
+  '/bath-accessories': typeof BathAccessoriesRoute
+  '/bed-covers': typeof BedCoversRoute
+  '/bed-sheets': typeof BedSheetsRoute
+  '/carpets': typeof CarpetsRoute
+  '/comforter-sets': typeof ComforterSetsRoute
+  '/curtains': typeof CurtainsRoute
+  '/doormats': typeof DoormatsRoute
+  '/flower-pots': typeof FlowerPotsRoute
+  '/mattresses': typeof MattressesRoute
+  '/pillow-covers': typeof PillowCoversRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sofa-covers': typeof SofaCoversRoute
+  '/towels': typeof TowelsRoute
+  '/wallpapers': typeof WallpapersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/artificial-flowers-and-plants': typeof ArtificialFlowersAndPlantsRoute
+  '/artificial-murtis-and-idols': typeof ArtificialMurtisAndIdolsRoute
+  '/bath-accessories': typeof BathAccessoriesRoute
+  '/bed-covers': typeof BedCoversRoute
+  '/bed-sheets': typeof BedSheetsRoute
+  '/carpets': typeof CarpetsRoute
+  '/comforter-sets': typeof ComforterSetsRoute
+  '/curtains': typeof CurtainsRoute
+  '/doormats': typeof DoormatsRoute
+  '/flower-pots': typeof FlowerPotsRoute
+  '/mattresses': typeof MattressesRoute
+  '/pillow-covers': typeof PillowCoversRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sofa-covers': typeof SofaCoversRoute
+  '/towels': typeof TowelsRoute
+  '/wallpapers': typeof WallpapersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/artificial-flowers-and-plants': typeof ArtificialFlowersAndPlantsRoute
+  '/artificial-murtis-and-idols': typeof ArtificialMurtisAndIdolsRoute
+  '/bath-accessories': typeof BathAccessoriesRoute
+  '/bed-covers': typeof BedCoversRoute
+  '/bed-sheets': typeof BedSheetsRoute
+  '/carpets': typeof CarpetsRoute
+  '/comforter-sets': typeof ComforterSetsRoute
+  '/curtains': typeof CurtainsRoute
+  '/doormats': typeof DoormatsRoute
+  '/flower-pots': typeof FlowerPotsRoute
+  '/mattresses': typeof MattressesRoute
+  '/pillow-covers': typeof PillowCoversRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sofa-covers': typeof SofaCoversRoute
+  '/towels': typeof TowelsRoute
+  '/wallpapers': typeof WallpapersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/artificial-flowers-and-plants'
+    | '/artificial-murtis-and-idols'
+    | '/bath-accessories'
+    | '/bed-covers'
+    | '/bed-sheets'
+    | '/carpets'
+    | '/comforter-sets'
+    | '/curtains'
+    | '/doormats'
+    | '/flower-pots'
+    | '/mattresses'
+    | '/pillow-covers'
+    | '/sitemap.xml'
+    | '/sofa-covers'
+    | '/towels'
+    | '/wallpapers'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sitemap.xml'
-  id: '__root__' | '/' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/artificial-flowers-and-plants'
+    | '/artificial-murtis-and-idols'
+    | '/bath-accessories'
+    | '/bed-covers'
+    | '/bed-sheets'
+    | '/carpets'
+    | '/comforter-sets'
+    | '/curtains'
+    | '/doormats'
+    | '/flower-pots'
+    | '/mattresses'
+    | '/pillow-covers'
+    | '/sitemap.xml'
+    | '/sofa-covers'
+    | '/towels'
+    | '/wallpapers'
+  id:
+    | '__root__'
+    | '/'
+    | '/artificial-flowers-and-plants'
+    | '/artificial-murtis-and-idols'
+    | '/bath-accessories'
+    | '/bed-covers'
+    | '/bed-sheets'
+    | '/carpets'
+    | '/comforter-sets'
+    | '/curtains'
+    | '/doormats'
+    | '/flower-pots'
+    | '/mattresses'
+    | '/pillow-covers'
+    | '/sitemap.xml'
+    | '/sofa-covers'
+    | '/towels'
+    | '/wallpapers'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArtificialFlowersAndPlantsRoute: typeof ArtificialFlowersAndPlantsRoute
+  ArtificialMurtisAndIdolsRoute: typeof ArtificialMurtisAndIdolsRoute
+  BathAccessoriesRoute: typeof BathAccessoriesRoute
+  BedCoversRoute: typeof BedCoversRoute
+  BedSheetsRoute: typeof BedSheetsRoute
+  CarpetsRoute: typeof CarpetsRoute
+  ComforterSetsRoute: typeof ComforterSetsRoute
+  CurtainsRoute: typeof CurtainsRoute
+  DoormatsRoute: typeof DoormatsRoute
+  FlowerPotsRoute: typeof FlowerPotsRoute
+  MattressesRoute: typeof MattressesRoute
+  PillowCoversRoute: typeof PillowCoversRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SofaCoversRoute: typeof SofaCoversRoute
+  TowelsRoute: typeof TowelsRoute
+  WallpapersRoute: typeof WallpapersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +262,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/artificial-flowers-and-plants': {
+      id: '/artificial-flowers-and-plants'
+      path: '/artificial-flowers-and-plants'
+      fullPath: '/artificial-flowers-and-plants'
+      preLoaderRoute: typeof ArtificialFlowersAndPlantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/artificial-murtis-and-idols': {
+      id: '/artificial-murtis-and-idols'
+      path: '/artificial-murtis-and-idols'
+      fullPath: '/artificial-murtis-and-idols'
+      preLoaderRoute: typeof ArtificialMurtisAndIdolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bath-accessories': {
+      id: '/bath-accessories'
+      path: '/bath-accessories'
+      fullPath: '/bath-accessories'
+      preLoaderRoute: typeof BathAccessoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bed-covers': {
+      id: '/bed-covers'
+      path: '/bed-covers'
+      fullPath: '/bed-covers'
+      preLoaderRoute: typeof BedCoversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bed-sheets': {
+      id: '/bed-sheets'
+      path: '/bed-sheets'
+      fullPath: '/bed-sheets'
+      preLoaderRoute: typeof BedSheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carpets': {
+      id: '/carpets'
+      path: '/carpets'
+      fullPath: '/carpets'
+      preLoaderRoute: typeof CarpetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comforter-sets': {
+      id: '/comforter-sets'
+      path: '/comforter-sets'
+      fullPath: '/comforter-sets'
+      preLoaderRoute: typeof ComforterSetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/curtains': {
+      id: '/curtains'
+      path: '/curtains'
+      fullPath: '/curtains'
+      preLoaderRoute: typeof CurtainsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doormats': {
+      id: '/doormats'
+      path: '/doormats'
+      fullPath: '/doormats'
+      preLoaderRoute: typeof DoormatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flower-pots': {
+      id: '/flower-pots'
+      path: '/flower-pots'
+      fullPath: '/flower-pots'
+      preLoaderRoute: typeof FlowerPotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mattresses': {
+      id: '/mattresses'
+      path: '/mattresses'
+      fullPath: '/mattresses'
+      preLoaderRoute: typeof MattressesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pillow-covers': {
+      id: '/pillow-covers'
+      path: '/pillow-covers'
+      fullPath: '/pillow-covers'
+      preLoaderRoute: typeof PillowCoversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -65,12 +353,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sofa-covers': {
+      id: '/sofa-covers'
+      path: '/sofa-covers'
+      fullPath: '/sofa-covers'
+      preLoaderRoute: typeof SofaCoversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/towels': {
+      id: '/towels'
+      path: '/towels'
+      fullPath: '/towels'
+      preLoaderRoute: typeof TowelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallpapers': {
+      id: '/wallpapers'
+      path: '/wallpapers'
+      fullPath: '/wallpapers'
+      preLoaderRoute: typeof WallpapersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArtificialFlowersAndPlantsRoute: ArtificialFlowersAndPlantsRoute,
+  ArtificialMurtisAndIdolsRoute: ArtificialMurtisAndIdolsRoute,
+  BathAccessoriesRoute: BathAccessoriesRoute,
+  BedCoversRoute: BedCoversRoute,
+  BedSheetsRoute: BedSheetsRoute,
+  CarpetsRoute: CarpetsRoute,
+  ComforterSetsRoute: ComforterSetsRoute,
+  CurtainsRoute: CurtainsRoute,
+  DoormatsRoute: DoormatsRoute,
+  FlowerPotsRoute: FlowerPotsRoute,
+  MattressesRoute: MattressesRoute,
+  PillowCoversRoute: PillowCoversRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SofaCoversRoute: SofaCoversRoute,
+  TowelsRoute: TowelsRoute,
+  WallpapersRoute: WallpapersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

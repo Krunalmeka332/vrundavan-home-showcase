@@ -1,41 +1,31 @@
+import { Link } from "@tanstack/react-router";
 import { SectionHeading } from "./SectionHeading";
-import bedsheets from "@/assets/cat-bedsheets.jpg";
-import pillows from "@/assets/cat-pillows.jpg";
-import towels from "@/assets/cat-towels.jpg";
-import carpet from "@/assets/cat-carpet.jpg";
-import decor from "@/assets/cat-decor.jpg";
-import wallpaper from "@/assets/cat-wallpaper.jpg";
-import comforter from "@/assets/prod-comforter.jpg";
-import bedcover from "@/assets/prod-bedcover.jpg";
-import murti from "@/assets/prod-murti.jpg";
-import bathroom from "@/assets/coll-soft.jpg";
-import corner from "@/assets/gal-corner.jpg";
-import bedroom from "@/assets/gal-bedroom.jpg";
+import { getCategory, type CategorySlug } from "@/lib/categories";
 
 function Tile({
-  image,
-  name,
+  slug,
   className = "",
   height,
   large = false,
 }: {
-  image: string;
-  name: string;
+  slug: CategorySlug;
   className?: string;
   height: string;
   large?: boolean;
 }) {
+  const { image, name, alt, imagePosition } = getCategory(slug);
   return (
-    <a
-      href="#products"
+    <Link
+      to={`/${slug}`}
       data-reveal
       className={`reveal media-zoom group relative block ${className}`}
     >
       <img
         src={image}
-        alt={name}
+        alt={alt}
         loading="lazy"
         className={`w-full object-cover ${height}`}
+        style={imagePosition ? { objectPosition: imagePosition } : undefined}
       />
       <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/5 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
       <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
@@ -50,7 +40,7 @@ function Tile({
           Explore <span data-arrow>→</span>
         </span>
       </span>
-    </a>
+    </Link>
   );
 }
 
@@ -65,29 +55,35 @@ export function Categories() {
         />
 
         <div className="mt-14 grid gap-4 md:grid-cols-3">
-          <Tile image={bedsheets} name="Bed Sheets" height="h-[420px] md:h-[560px]" className="md:col-span-2" large />
+          <Tile slug="bed-sheets" height="h-[420px] md:h-[560px]" className="md:col-span-2" large />
           <div className="grid gap-4">
-            <Tile image={comforter} name="Comforter Sets" height="h-[260px] md:h-[272px]" />
-            <Tile image={pillows} name="Pillow Covers" height="h-[260px] md:h-[272px]" />
+            <Tile slug="comforter-sets" height="h-[260px] md:h-[272px]" />
+            <Tile slug="pillow-covers" height="h-[260px] md:h-[272px]" />
           </div>
         </div>
 
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <Tile slug="curtains" height="h-[300px] md:h-[380px]" large />
+          <Tile slug="sofa-covers" height="h-[300px] md:h-[380px]" large />
+        </div>
+
         <div className="mt-4 grid gap-4 md:grid-cols-3">
-          <Tile image={bedcover} name="Bed Covers" height="h-[300px]" />
-          <Tile image={bedroom} name="Mattresses" height="h-[300px]" />
-          <Tile image={towels} name="Towels" height="h-[300px]" />
+          <Tile slug="bed-covers" height="h-[300px]" />
+          <Tile slug="mattresses" height="h-[300px]" />
+          <Tile slug="towels" height="h-[300px]" />
         </div>
 
         <div className="mt-4 grid gap-4 md:grid-cols-4">
-          <Tile image={carpet} name="Carpets" height="h-[240px]" />
-          <Tile image={corner} name="Doormats" height="h-[240px]" />
-          <Tile image={wallpaper} name="Wallpapers" height="h-[240px]" />
-          <Tile image={murti} name="Artificial Murti" height="h-[240px]" />
+          <Tile slug="carpets" height="h-[240px]" />
+          <Tile slug="doormats" height="h-[240px]" />
+          <Tile slug="wallpapers" height="h-[240px]" />
+          <Tile slug="artificial-murtis-and-idols" height="h-[240px]" />
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <Tile image={decor} name="Flower Pots" height="h-[280px]" />
-          <Tile image={bathroom} name="Bath Accessories" height="h-[280px]" />
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Tile slug="artificial-flowers-and-plants" height="h-[280px]" />
+          <Tile slug="flower-pots" height="h-[280px]" />
+          <Tile slug="bath-accessories" height="h-[280px]" />
         </div>
       </div>
     </section>

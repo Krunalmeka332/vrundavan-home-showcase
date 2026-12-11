@@ -1,10 +1,10 @@
-const WHATSAPP_NUMBER_INTL = "919558725537";
+import { WHATSAPP_NUMBER } from "@/lib/site";
 
 export function WhatsAppButton() {
   const message = encodeURIComponent(
     "Hi Vrundavan Home Decor, I'd like to know more about your products.",
   );
-  const href = `https://wa.me/${WHATSAPP_NUMBER_INTL}?text=${message}`;
+  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
   return (
     <a

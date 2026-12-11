@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Enquiry form</title>
+  </head>
+  <body>
+    <!--
+      Netlify Forms blueprint. Netlify detects forms only in static HTML at deploy time,
+      and the real form (src/components/site/Contact.tsx) is rendered by React, so this
+      hidden copy registers the "enquiry" form and its fields. The React form posts here.
+      Keep the field names in sync with Contact.tsx.
+    -->
+    <form name="enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="phone" />
+      <input name="email" type="email" />
+      <input name="category" />
+      <textarea name="message"></textarea>
+      <input name="page" />
+    </form>
+  </body>
+</html>
