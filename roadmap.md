@@ -13,10 +13,11 @@
 - [x] Replace search-facing Lovable URLs with the confirmed vrundavanhomedecor.in domain
 - [x] Keep the existing .com email unchanged until its mailbox is confirmed
 - [ ] Resubmit https://vrundavanhomedecor.in/sitemap.xml in Google Search Console (requires account access)
-- [ ] Confirm hello@vrundavanhomedecor.com is the correct mailbox before any email change
+- [x] Use hello@vrundavanhomedecor.in as the single contact email (vrundavanhomedecor.com is not a registered domain)
+- [ ] Create the hello@vrundavanhomedecor.in mailbox and add its MX records in Netlify DNS (the domain has no MX records yet)
 - [x] Add a page for every product category (incl. curtains and sofa covers), each flagged for the sitemap
 - [x] Show both phone numbers (+91 95587 25537, +91 93757 01397) with tap-to-call links and a directions link by the map
 - [x] Add showroom opening hours (10:30 am – 8:00 pm) to the contact section and structured data
 - [ ] Replace lifestyle photos on the Curtains and Sofa Covers pages with real product photos
 - [x] Connect the enquiry form to Netlify Forms (public/__forms.html blueprint)
-- [ ] Turn on form detection and set the enquiry email notification in Netlify once the client confirms the inbox
+- [ ] Turn on form detection in Netlify and send enquiry notifications to hello@vrundavanhomedecor.in

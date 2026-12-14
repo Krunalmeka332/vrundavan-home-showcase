@@ -3,8 +3,8 @@
 export const SITE_URL = "https://vrundavanhomedecor.in";
 export const BUSINESS_NAME = "Vrundavan Home Decor";
 
-/** Keep on one domain with SITE_URL once the .in mailbox is confirmed to receive mail. */
-export const EMAIL = "hello@vrundavanhomedecor.com";
+/** Public contact address; kept on the same domain as SITE_URL. */
+export const EMAIL = "hello@vrundavanhomedecor.in";
 
 export const PHONES = [
   { display: "+91 95587 25537", e164: "+919558725537", whatsapp: true },
