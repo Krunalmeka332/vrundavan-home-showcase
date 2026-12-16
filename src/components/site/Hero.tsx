@@ -44,7 +44,7 @@ export function Hero() {
                 />
               </a>
               <a
-                href="#about"
+                href="/about"
                 className="group inline-flex items-center gap-2.5 border border-white/60 px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white/10"
               >
                 Discover Our Story

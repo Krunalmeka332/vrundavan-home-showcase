@@ -6,7 +6,6 @@ import { Hero } from "@/components/site/Hero";
 import { Categories } from "@/components/site/Categories";
 import { Products } from "@/components/site/Products";
 import { WhyUs } from "@/components/site/WhyUs";
-import { Collections } from "@/components/site/Collections";
 import { About } from "@/components/site/About";
 import { Gallery } from "@/components/site/Gallery";
 
@@ -138,7 +137,6 @@ function Index() {
         <Categories />
         <Products />
         <WhyUs />
-        <Collections />
         <About />
         <Gallery />
         <CtaBanner />

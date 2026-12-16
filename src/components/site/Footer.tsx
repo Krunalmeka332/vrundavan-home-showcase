@@ -9,14 +9,13 @@ const categoryLinks = (group: string[]) =>
 
 const COLUMNS = [
   { title: "Bedroom & Bath", links: categoryLinks(["Bedroom & Bath"]) },
-  { title: "Living & Décor", links: categoryLinks(["Living & Walls", "Décor"]) },
+  { title: "Living & Décor", links: categoryLinks(["Living & Walls", "Décor", "Home Essentials"]) },
   {
     title: "Company",
     links: [
-      { label: "About Us", href: "/#about" },
-      { label: "Why Choose Us", href: "/#why" },
-      { label: "Collections", href: "/#collections" },
-      { label: "Contact Us", href: "/#contact" },
+      { label: "About Us", href: "/about" },
+      { label: "Why Choose Us", href: "/why-choose-us" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   {
@@ -65,7 +64,7 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="bg-brand-azure text-white">
+    <footer className="footer-texture bg-brand-azure text-white">
       <div className="mx-auto max-w-[1280px] px-6 py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2.7fr]">
           <div>

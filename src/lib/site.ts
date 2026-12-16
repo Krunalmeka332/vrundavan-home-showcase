@@ -44,8 +44,8 @@ export interface OpeningHours {
 /** Showroom opening hours, shown in the contact section and in structured data. */
 export const OPENING_HOURS: OpeningHours[] = [
   {
-    label: "Monday – Sunday",
-    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    label: "Monday – Saturday",
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "10:30",
     closes: "20:00",
   },

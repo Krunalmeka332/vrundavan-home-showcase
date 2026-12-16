@@ -30,7 +30,7 @@ export function CtaBanner() {
                 Explore Collection <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </a>
               <a
-                href="#contact"
+                href="/contact"
                 className="group inline-flex items-center gap-2.5 border border-white/50 px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:border-white hover:bg-white/10"
               >
                 Enquire With Us <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

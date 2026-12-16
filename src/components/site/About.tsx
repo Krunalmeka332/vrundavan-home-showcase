@@ -31,7 +31,7 @@ export function About() {
           <p className="mt-8 font-[family-name:var(--font-display)] text-[19px] italic text-navy">
             Thoughtfully chosen. Beautifully lived.
           </p>
-          <a href="#contact" className="link-arrow mt-8">
+          <a href="/contact" className="link-arrow mt-8">
             Know More About Us <span data-arrow>→</span>
           </a>
         </div>
